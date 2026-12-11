@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amber Radar - Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Amber Radar</h1>
+    <p class="sub">Pre-token protocols ranked by implied launch value. Peer-priced from tokened protocols in the same category, adjusted for 7-day momentum, seasoning and chain breadth. Implied value is this board's own claim, not a prediction that a token will launch.</p>
+    <p class="meta" id="meta"></p>
+  </div>
+</header>
+<section class="controls">
+  <label>Search <input id="q" type="search" placeholder="name or slug"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+  <label><input id="watchOnly" type="checkbox"> Watchlist only (40)</label>
+  <label>Sort <select id="sort">
+    <option value="rank">Rank (implied value)</option>
+    <option value="tvl">TVL, high to low</option>
+    <option value="growth">7d growth, high to low</option>
+    <option value="age">Oldest first</option>
+  </select></label>
+  <span id="count" class="count"></span>
+</section>
+<main>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Age</th><th>Peer x</th><th>Implied value</th><th></th></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+  <aside id="detail" class="detail">
+    <h2>Protocol detail</h2>
+    <p>Select any row to see its detail view here: the figures behind its implied value and the full farm plan, step by step, with costs and time.</p>
+  </aside>
+</main>
+<section class="method">
+  <h2>How the value is worked out</h2>
+  <p>For each category, the peer multiple is the median market-cap / TVL ratio of tokened protocols in that category in the sealed snapshot (clamped between 0.05 and 3.0; categories with fewer than three tokened peers use the global median). Implied value = TVL x peer multiple x growth factor x age factor x breadth factor. Growth factor uses the 7-day TVL change clamped between -25% and +60%, weighted 0.55. Age factor rises from 0.78 to 1.00 over three years since DefiLlama first tracked the protocol. Breadth adds 2.5% per extra chain, up to five. Protocols that record a token, and wrapped, staked, bridged or versioned products of tokened protocols, are excluded from the ranked board. The snapshot records no token for the protocols shown; that is a statement about the record, not proof that no token exists.</p>
+</section>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
